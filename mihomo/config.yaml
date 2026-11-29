@@ -215,7 +215,7 @@ rules:
   - RULE-SET,netflix_ip,NETFLIX,no-resolve
   - RULE-SET,telegram_ip,Telegram,no-resolve
   - RULE-SET,twitter_ip,Twitter,no-resolve
-  - RULE-SET,cn_ip,直连,no-resolve
+  - RULE-SET,cn_ip,直连
   # 5. 兜底规则
   - MATCH,默认
 
