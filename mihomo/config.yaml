@@ -1,7 +1,7 @@
 #
 # 本文件基于 mihomo 快捷配置 (https://wiki.metacubex.one/example/conf/#__tabbed_1_2) 优化。 
 # 节点地区分组包含香港、日本、新加坡、美国。
-# 分流规则包含 Telegram、Twitter、YouTube、NETFLIX、Spotify、Github 。
+# 分流规则包含 Telegram、YouTube、NETFLIX、Spotify、Github 。
 # 默认屏蔽 youtube QUIC 流量。
 # p2p 软件直连 - 设置代理类型：SOCKS5，地址：路由器IP，端口：10808 。
 # 需要强制直连的域名可按格式添加到文件末尾规则集中。
@@ -128,10 +128,6 @@ proxy-groups:
     type: select
     proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
     icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Telegram.svg"
-  - name: Twitter
-    type: select
-    proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Twitter.svg"
   - name: YouTube
     type: select
     proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
@@ -204,7 +200,6 @@ rules:
   - RULE-SET,microsoft@cn_domain,直连
   - RULE-SET,apple@cn_domain,直连
   - RULE-SET,cn_domain,直连
-  - RULE-SET,twitter_domain,Twitter
   - RULE-SET,youtube_domain,YouTube
   - RULE-SET,telegram_domain,Telegram
   - RULE-SET,netflix_domain,NETFLIX
@@ -214,7 +209,6 @@ rules:
   - RULE-SET,private_ip,直连,no-resolve
   - RULE-SET,netflix_ip,NETFLIX,no-resolve
   - RULE-SET,telegram_ip,Telegram,no-resolve
-  - RULE-SET,twitter_ip,Twitter,no-resolve
   - RULE-SET,cn_ip,直连
   # 5. 兜底规则
   - MATCH,默认
@@ -233,9 +227,6 @@ rule-providers:
   cn_domain:
     <<: *domain
     url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
-  twitter_domain:
-    <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs"
   youtube_domain:
     <<: *domain
     url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"
@@ -271,9 +262,6 @@ rule-providers:
   netflix_ip:
     <<: *ip
     url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs"
-  twitter_ip:
-    <<: *ip
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/twitter.mrs"
   telegram_ip:
     <<: *ip
     url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs"
