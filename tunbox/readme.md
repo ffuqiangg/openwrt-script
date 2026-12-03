@@ -19,7 +19,7 @@
 
 ### 日常使用
 
-你可以通过命令行或系统启动项页面进行操作
+按注释要求将订阅地址写入 `/etc/tunbox/update.sh` 后，即可通过命令行或系统启动项页面进行操作
 
 启用 tunbox 服务
 ```shell
@@ -41,11 +41,6 @@
 ```shell
 /etc/init.d/tunbox disable
 ```
-
-### 必要配置
-
-- 修改 `/etc/config/tunbox` 文件 `main` 部分 : `option enabled '1'`
-- 按注释将订阅地址写入 `/etc/tunbox/update.sh` 文件的指定位置。
 
 ### 定时重启/更新订阅
 
