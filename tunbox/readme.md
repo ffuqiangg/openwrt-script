@@ -10,7 +10,7 @@
       ├── template.json   # 生成配置文件的模板
       └── update.sh *     # 管理脚本
 ```
-> [!NOTE]
+> [!TIP]
 > 1. 带 * 的文件须要可执行权限。
 > 2. template.json 为生成配置文件的模板，采用 [Toperlock/sing-box-subscribe](https://github.com/Toperlock/sing-box-subscribe) 规范。
 > 3. sub 文件来自 [rainbend/sing-box-subscribe-cli](https://github.com/rainbend/sing-box-subscribe-cli) 项目，仓库内 sub 为 arm64 版本，其它平台自行到原项目仓库下载二进制文件替换。
