@@ -3,8 +3,6 @@
 ### 目录结构
 ```
 /etc/
-  ├── config/
-  │   └── tunbox          # tunbox.conf
   ├── init.d/
   │   └── tunbox *        # tunbox.init
   └── tunbox/
@@ -53,9 +51,5 @@
 
 使用系统定时任务功能实现
 ```shell
-13 0 * * * /etc/tunbox/update.sh && /etc/init.d/tunbox restart
-```
-如订阅地址必须直连
-```shell
-13 0 * * * /etc/init.d/tunbox stop && /etc/tunbox/update.sh && /etc/init.d/tunbox start
+13 0 * * * /etc/init.d/tunbox restart
 ```
