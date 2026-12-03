@@ -14,9 +14,11 @@ start_service() {
         return
     fi
 
-    [ -d "$WORKDIR" ] || mkdir -p "$WORKDIR"
-    local group="$(id -ng $USER)"
-    chown $USER:$group "$WORKDIR"
+    if [ ! -d "$WORKDIR" ]; then
+        mkdir -p "$WORKDIR"
+        local group="$(id -ng $USER)"
+        chown $USER:$group "$WORKDIR"
+    fi
 
     procd_open_instance mihomo
     procd_set_param command "$PROG" -f "$CONF" -d "$WORKDIR"
