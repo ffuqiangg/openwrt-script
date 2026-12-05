@@ -256,7 +256,7 @@ config.experimental = {
     clash_api: {
         external_controller: '0.0.0.0:' + external_controller_port,
         external_ui: 'ui',
-        external_ui_download_url: 'https://gh-proxy.com/' + ltrim(ui_url, 'https://'),
+        external_ui_download_url: 'https://gh-proxy.org/' + ltrim(ui_url, 'https://'),
         external_ui_download_detour: (adv_enabled === '1' || length(filter(conf, length)) > 1) ? '直连' : direct_tag,
         secret: secret,
         default_mode: 'rule'
