@@ -3,15 +3,15 @@
 USE_PROCD=1
 START=99
 
-PROG="/usr/bin/mihomo"
-CONF="/etc/mihomo/config.yaml"
-WORKDIR="/etc/mihomo/run"
-USER="root"
+PROG=/usr/bin/mihomo
+CONF=/etc/mihomo/config.yaml
+WORKDIR=/etc/mihomo/run
+USER=root
 
 start_service() {
     if [ ! -f "$CONF" ]; then
-        echo -e "\e[1;31mERRO\e[0m ${CONF} is not found. Exit!"
-        return
+        echo "$CONF is not found, Exit!"
+        return 1
     fi
 
     if [ ! -d "$WORKDIR" ]; then
