@@ -3,7 +3,8 @@
 START=99
 USE_PROCD=1
 
-PROG="/usr/bin/sing-box"
+NAME=sing-box
+PROG=/usr/bin/sing-box
 
 DNSMASQ_UCI_CONFIG=$(uci -q show "dhcp.@dnsmasq[0]" | awk 'NR==1 {split($0, conf, /[.=]/); print conf[2]}')
 if [ -e "/tmp/etc/dnsmasq.conf.$DNSMASQ_UCI_CONFIG" ]; then
@@ -12,7 +13,13 @@ else
     DNSMASQ_DIR="/tmp/dnsmasq.d/dnsmasq-sing.d"
 fi
 
-extra_command 'update_subscription' ' Update subscription file'
+extra_command 'update' 'Update subscription file'
+extra_command 'log' 'Show mihomo system logs'
+
+_log_err() {
+    ehco "$1"
+    logger -p daemon.err -t "$NAME" "$1"
+}
 
 start_service() {
     config_load sing-box
@@ -26,16 +33,16 @@ start_service() {
     config_get conf "profile" "conf"
     config_get restart_cron "profile" "restart_cron" "0 5 * * *"
 
-    update_subscription
+    update
 
     local a=1
     for i in $conf; do
         if [ "${i#file:}" != "$i" ] && [ ! -f "$workdir/profiles/${i#file:}" ]; then
-            echo -e "\e[1;31mERRO\e[0m ${i#file:} is not found. Exit!"
-            return
+            _log_err "${i#file:} is not found. Exit!"
+            return 1
         elif [ "${i#file:}" == "$i" ] && [ ! -f "$workdir/profiles/$(echo -n $i | md5sum | awk '{print $1}')" ]; then
-            echo -e "\e[1;31mERRO\e[0m Subscription $a is not found. Exit!"
-            return
+            _log_err "Provider #$a is not found, Exit!"
+            return 1
         fi
         a=$((a + 1))
     done
@@ -55,7 +62,7 @@ EOF
 
     chown root:root "$workdir/run"
 
-    procd_open_instance sing-box
+    procd_open_instance $NAME
     procd_set_param command $PROG run -c "$workdir/run/config.json" -D "$workdir/run"
 
     uname -r | grep -Eq "^6\.6" && procd_set_param env "QUIC_GO_DISABLE_GSO"="true"
@@ -113,7 +120,7 @@ stop_service() {
     /etc/init.d/cron restart
 }
 
-update_subscription () {
+update() {
     config_load sing-box
 
     local workdir conf
@@ -126,9 +133,13 @@ update_subscription () {
             if curl -fsL -A sing-box -m 120 --connect-timeout 15 --retry 3 -X GET -o $workdir/profiles/config.tmp $i > /dev/null 2>&1; then
                 mv $workdir/profiles/config.tmp "$workdir/profiles/$(echo -n $i | md5sum | awk '{print $1}')"
             else
-                echo -e "\e[1;33mWARN\e[0m Subscription $a download failed."
+                _log_err "Failed to download provider #$a"
             fi
         fi
         a=$((a + 1))
     done
+}
+
+log() {
+    logread -e "$NAME"
 }
