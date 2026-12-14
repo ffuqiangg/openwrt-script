@@ -3,29 +3,40 @@
 USE_PROCD=1
 START=99
 
-PROG="/usr/bin/sing-box"
-DIR="/etc/tunbox"
-WORKDIR="/usr/share/sing-box"
-USER="root"
+NAME=tunbox
+PROG=/usr/bin/sing-box
+DIR=/etc/$NAME
+TMP=/tmp/$NAME
+USER=root
 
-extra_command 'update_subscription' ' Update subscription file'
+extra_command 'update' 'Update subscription file'
+extra_command 'log' 'Show tunbox system logs'
+
+_log_info() {
+    logger -p daemon.info -t "$NAME" "$1"
+}
+
+_log_err() {
+    echo "$1"
+    logger -p daemon.err -t "$NAME" "$1"
+}
 
 start_service() {
-    if [ ! -d "$WORKDIR" ]; then
-        mkdir -p "$WORKDIR"
+    if [ ! -d "${DIR}/run" ]; then
+        mkdir -p "${DIR}/run"
         local group="$(id -ng $USER)"
-        chown $USER:$group "$WORKDIR"
+        chown $USER:$group "${DIR}/run"
     fi
 
-    update_subscription
+    update
 
     if [ ! -f "${DIR}/config.json" ]; then
-        echo -e "\e[1;31mERRO\e[0m ${DIR}/config.json is not found. Exit!"
-        return
+        _log_err "${DIR}/config.json is not found. Exit!"
+        return 1
     fi
 
     procd_open_instance "sing-box.tun"
-    procd_set_param command "$PROG" run -c "${DIR}/config.json" -D "$WORKDIR"
+    procd_set_param command "$PROG" run -c "${DIR}/config.json" -D "${DIR}/run"
 
     uname -r | grep -Eq "^6\.6" && procd_set_param env "QUIC_GO_DISABLE_GSO"="true"
 
@@ -40,7 +51,58 @@ start_service() {
     procd_close_instance
 }
 
-update_subscription() {
-    ${DIR}/update.sh
-    sleep 3
+update() {
+    local i=1
+    local length
+    length="$(jq '.providers | length' "${DIR}/providers.json" 2>/dev/null)" || return 1
+
+    rm -rf "${TMP}"
+    mkdir -p "${TMP}"
+
+    while [ "$i" -le "$length" ]; do
+        local url prefix
+        url="$(jq -r ".providers[$((i - 1))].url // empty" "${DIR}/providers.json")"
+        prefix="$(jq -r ".providers[$((i - 1))].prefix // empty" "${DIR}/providers.json")"
+
+        if [ -z "$url" ]; then
+            echo "Provider #$i url is empty, skipping"
+            _log_info "Provider #$i url is empty, skipping"
+            i=$((i + 1))
+            continue
+        fi
+
+        if ! curl -fsSL -A "clash.meta" --connect-timeout 10 -m 30 --retry 1 -o "${TMP}/config.tmp" "$url"; then
+            _log_err "Failed to download provider #$i"
+            rm -rf "${TMP}"
+            return 1
+        fi
+
+        if ! "${DIR}/sub" "${TMP}/config.tmp" --prefix "$prefix" --only-nodes --out "${TMP}/$i.json" 2>&1 \
+            | while IFS= read -r line; do _log_info "[sub] $line"; done; then
+            _log_err "Failed to parse provider #$i"
+            rm -rf "${TMP}"
+            return 1
+        fi
+
+        rm -f "${TMP}/config.tmp"
+        i=$((i + 1))
+        sleep 1
+    done
+
+    jq -s '{outbounds: add}' "${TMP}"/*.json > "${TMP}/outbounds.json" || { rm -rf "${TMP}"; return 1; }
+
+    if ! "${DIR}/sub" "${TMP}/outbounds.json" --template "${DIR}/template.json" --out "${TMP}/config.new.json" 2>&1 \
+        | while IFS= read -r line; do _log_info "[sub] $line"; done; then
+        _log_err "Failed to render config.json"
+        rm -rf "${TMP}"
+        return 1
+    fi
+
+    mv "${TMP}/config.new.json" "${DIR}/config.json"
+    rm -rf "${TMP}"
+    return 0
+}
+
+log () {
+    logread -e "$NAME"
 }

@@ -1,0 +1,12 @@
+{
+  "providers": [
+    {
+      "url": "",
+      "prefix": "[provider1] "
+    },
+    {
+      "url": "",
+      "prefix": "[provider2] "
+    }
+  ]
+}

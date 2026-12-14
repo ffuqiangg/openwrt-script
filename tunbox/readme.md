@@ -1,15 +1,17 @@
 ## sing-box tun 文档
 
 ### 目录结构
+
 ```
 /etc/
   ├── init.d/
-  │   └── tunbox *        # tunbox.init
+  │   └── tunbox *          # tunbox.init
   └── tunbox/
-      ├── sub *           # 订阅生成核心程序
-      ├── template.json   # 生成配置文件的模板
-      └── update.sh *     # 管理脚本
+      ├── providers.json    # 订阅数据
+      ├── sub *             # 订阅生成核心程序
+      └── template.json     # 配置文件模板
 ```
+
 > [!TIP]
 > 1. 带 * 的文件须要可执行权限，依赖 `jq` 。
 > 2. template.json 为生成配置文件的模板，采用 [Toperlock/sing-box-subscribe](https://github.com/Toperlock/sing-box-subscribe) 规范。
@@ -19,7 +21,7 @@
 
 ### 日常使用
 
-按注释要求将订阅地址写入 `/etc/tunbox/update.sh` 后，即可通过命令行或系统启动项页面进行操作
+按格式将订阅地址写入 `/etc/tunbox/providers.json` 后，即可通过命令行或系统启动项页面进行操作
 
 启用 tunbox 服务
 ```shell
