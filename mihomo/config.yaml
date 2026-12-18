@@ -123,69 +123,69 @@ proxy-groups:
   - name: 默认
     type: select
     proxies: [自动选择,直连,香港,日本,新加坡,美国,其它地区,全部节点]
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/png/Sub-Store.png"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/png/Sub-Store.png"
   - name: Telegram
     type: select
     proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Telegram.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Telegram.svg"
   - name: YouTube
     type: select
     proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/YouTube.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/YouTube.svg"
   - name: NETFLIX
     type: select
     proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/NETFLIX.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/NETFLIX.svg"
   - name: Spotify
     type: select
     proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Spotify.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Spotify.svg"
   - name: Github
     type: select
     proxies: [默认,香港,日本,新加坡,美国,其它地区,全部节点,自动选择,直连]
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Github.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Github.svg"
 
   - name: 香港
     type: select
     include-all: true
     exclude-type: direct
     filter: "(?i)港|hk|hongkong|hong kong"
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Hongkong.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Hongkong.svg"
   - name: 日本
     type: select
     include-all: true
     exclude-type: direct
     filter: "(?i)日|jp|japan"
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Japan.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Japan.svg"
   - name: 美国
     type: select
     include-all: true
     exclude-type: direct
     filter: "(?i)美|us|unitedstates|united states"
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/USA.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/USA.svg"
   - name: 新加坡
     type: select
     include-all: true
     exclude-type: direct
     filter: "(?i)(新|sg|singapore)"
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Singapore.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Singapore.svg"
   - name: 其它地区
     type: select
     include-all: true
     exclude-type: direct
     filter: "(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇸🇬|🇨🇳|港|hk|hongkong|台|tw|taiwan|日|jp|japan|新|sg|singapore|美|us|unitedstates)).*"
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/UN.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/UN.svg"
   - name: 全部节点
     type: select
     include-all: true
     exclude-type: direct
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/DirectUP.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/DirectUP.svg"
   - name: 自动选择
     type: url-test
     include-all: true
     exclude-type: direct
     tolerance: 10
-    icon: "https://gh-proxy.com/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Pixelated.svg"
+    icon: "https://gh-proxy.org/raw.githubusercontent.com/ffuqiangg/icon/main/svg/Pixelated.svg"
 
 # --- 分流规则 ---
 rules:
@@ -223,48 +223,48 @@ rule-providers:
   # 域名规则
   private_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
   cn_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
   youtube_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"
   telegram_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs"
   netflix_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.mrs"
   spotify_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs"
   geolocation-!cn:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
   microsoft@cn_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs"
   apple@cn_domain:
     <<: *domain
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple@cn.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple@cn.mrs"
   fakeip-filter:
     <<: *domain
-    url: "https://gh-proxy.com/github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs"
+    url: "https://gh-proxy.org/github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs"
 
   # IP 规则
   private_ip:
     <<: *ip
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"
   cn_ip:
     <<: *ip
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"
   netflix_ip:
     <<: *ip
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/netflix.mrs"
   telegram_ip:
     <<: *ip
-    url: "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs"
+    url: "https://gh-proxy.org/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs"
 
   # --- 附加直连规则，强制直连的域名可按格式添加到下面 ---
   direct_domain:
