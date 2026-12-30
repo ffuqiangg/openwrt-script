@@ -1,13 +1,13 @@
-## sing-box
+<div align="center">
 
-基于 ucode 脚本语言的 sing-box openwrt 裸核运行脚本，代理模式 `redirect(TCP)` + `tproxy(UDP)` 。\
-支持节点分组，自定义规则分流，多订阅合并。
+<img src="https://github.com/user-attachments/assets/784b69f8-a4cc-439f-a04c-bf7bb649e16a" width="128" alt="logo">
 
-## mihomo
+用于 openwrt 及其衍生系统使用的 sing-box / mihomo 裸核运行相关脚本
 
-裸核 mihomo openwrt 脚本，代理模式 `TUN` 。完整的 mihomo 特性支持。
+</div>
 
-## tunbox
+---
 
-sing-box tun 模式脚本，基于 [Toperlock/sing-box-subscribe](https://github.com/Toperlock/sing-box-subscribe) 项目。\
-支持多订阅合并，修改模板可随意调整配置。
+- **sing-box**：
+- **mihomo**：
+- **tunbox**：

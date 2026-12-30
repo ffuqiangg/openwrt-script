@@ -271,24 +271,14 @@ rule-providers:
     type: inline
     behavior: classical
     payload:
-      - DOMAIN-SUFFIX,apple.com
-      - DOMAIN-SUFFIX,bing.com
-      - DOMAIN-SUFFIX,q19jcg.com
-      - DOMAIN-SUFFIX,haotv.store
-      - DOMAIN-SUFFIX,bnyxgd.com
-      - DOMAIN-SUFFIX,jisuzyv.com
-      - DOMAIN-SUFFIX,rsfcxq.com
-      - DOMAIN-SUFFIX,xpgtv.net
-      - DOMAIN-SUFFIX,olemovienews.com
-      - DOMAIN-SUFFIX,akamaized.net
-      - DOMAIN-SUFFIX,dytt-cinema.com
-      - DOMAIN-SUFFIX,dmbus.cc
-      - DOMAIN-SUFFIX,bgm.tv
-      - DOMAIN-KEYWORD,modujx
-      - DOMAIN-KEYWORD,ddys
-      - DOMAIN-KEYWORD,bdzybf
-      - DOMAIN-KEYWORD,lz-cdn
-      - DOMAIN-KEYWORD,lzcdn
-      - DOMAIN-KEYWORD,tyyszywvod
-      - DOMAIN-KEYWORD,toutiao
-      - DOMAIN-KEYWORD,omofun
+      - DOMAIN-SUFFIX,teamviewer.com
+      - DOMAIN-SUFFIX,epicgames.com
+      - DOMAIN-SUFFIX,dangdang.com
+      - DOMAIN-SUFFIX,account.synology.com
+      - DOMAIN-SUFFIX,ddns.synology.com
+      - DOMAIN-SUFFIX,checkip.synology.com
+      - DOMAIN-SUFFIX,checkip.dyndns.org
+      - DOMAIN-SUFFIX,checkipv6.synology.com
+      - DOMAIN-SUFFIX,ntp.aliyun.com
+      - DOMAIN-SUFFIX,cn.ntp.org.cn
+      - DOMAIN-SUFFIX,ntp.ntsc.ac.cn
